@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-452-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4520",
+  "ontologySha256": "3c800a586e39922849f6b1ccb709605976009b26ec98b7039d81ae16dee9c43a",
+  "ontologyMetadataSha256": "b8d8b06ce1837e947ec833d829499976ab953cdb7902d6675a0f1ed577ff1095",
+  "sdkTreeSha256": "4c1dc1920a3e2cf4a22a2086a86f17644d6fc87789b0b8434d7825a389206e84",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d2c14ffff4fba18641bca353c287b8e0aad1fccc91b6d3edd232a3c311d8fc88"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "240e13e75132dbacee46a187870739613103f2e0ddb8186fe33d0d73043efdbc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9f6a73eb3c2bd8c668f755a4b79fb8748d2b81496efd0068fb1f5d78a2ca2523"
+    },
+    {
+      "path": "sdk/ontology/actions/assignTechnicianToBay.ts",
+      "sha256": "4ccdf0b061e990a5f228a707126bab6db5369638b0cad5858ebc0c105c456f0c"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyConcern.ts",
+      "sha256": "5480749974c605044eec7e63e326c736b835cd3c438ed98dfd6b6b3de8cd0bec"
+    },
+    {
+      "path": "sdk/ontology/actions/logServiceRecord.ts",
+      "sha256": "c22ad61551d780c39f219a637c4217f8c0a2695055e468e33280d0655c4c4670"
+    },
+    {
+      "path": "sdk/ontology/actions/placePartsOrder.ts",
+      "sha256": "3f64bb6d4cce43dd633330752da853f5877cf3944afef8333cd7fdfc80786c8b"
+    },
+    {
+      "path": "sdk/ontology/actions/validateShopLicense.ts",
+      "sha256": "da22b0d6a8c4adcb721500fd8a41b46c6e6e856b26cce456cbc1d9bc302ec46d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b6b8137e78108ef310c3d0de5682603f1c1c9764442edb4dc417fc5656dc2b34"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4e9e3dd395e3587fca0db622775e0f11448bcdf2149cd4219289713395b4c4f1"
+    },
+    {
+      "path": "sdk/ontology/objects/PartsOrder.ts",
+      "sha256": "abe87c108feac3583ba16542386149e8f1684b533eb751a04260f8715605d5b5"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairBay.ts",
+      "sha256": "487359a7da1b0a78deb3b4d3eab0d187565e2d5e32fa7ad7857504d976ad57fa"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "c982f5b2ee93ee8414b3f654d6b11d11541a62f5c45340cd26cf4543c6146125"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRecord.ts",
+      "sha256": "26271a9275fd7bb99daabec8df9dae8b3048d5d934899fefc6e6701c48916687"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopLicense.ts",
+      "sha256": "a2db3fc719b4b1749cbe54620b20a4becccecbdc271044bf862b1fb13b3ce84e"
+    },
+    {
+      "path": "sdk/ontology/objects/Technician.ts",
+      "sha256": "2da0eb786e9758661716075b7ac86b43b32d5a699dc635c2f3b3530cb47d7893"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
