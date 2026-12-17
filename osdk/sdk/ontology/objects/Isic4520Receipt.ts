@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Technician } from './Technician.js';
-import type { RepairBay } from './RepairBay.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { PartsOrder } from './PartsOrder.js';
+import type { Isic4520SchemeEntry } from './Isic4520SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceRecord {
+export namespace Isic4520Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSafetyConcern'
-    | 'laborHours'
-    | 'partsCost'
-    | 'serviceCategory'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehicleIdentifier';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly bay: RepairBay.ObjectSet;
-    readonly partsOrder: PartsOrder.ObjectSet;
-    readonly safetyConcern: SafetyConcern.ObjectSet;
-    readonly technician: Technician.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4520SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasSafetyConcern'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasSafetyConcern: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LaborHours'
+     *   display name: 'ReceiptId'
      */
-    readonly laborHours: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PartsCost'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly partsCost: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCategory'
+     *   display name: 'RootCid'
      */
-    readonly serviceCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,41 +118,41 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VehicleIdentifier'
+     *   display name: 'VerifiedAt'
      */
-    readonly vehicleIdentifier: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceRecord, ServiceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4520Receipt, Isic4520Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
-  > = $Osdk.Instance<ServiceRecord, OPTIONS, K>;
+    K extends keyof Isic4520Receipt.Props = keyof Isic4520Receipt.Props,
+  > = $Osdk.Instance<Isic4520Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
+    K extends keyof Isic4520Receipt.Props = keyof Isic4520Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceRecord extends $ObjectTypeDefinition {
+export interface Isic4520Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4520Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceRecord.ObjectSet;
-    props: ServiceRecord.Props;
-    linksType: ServiceRecord.Links;
-    strictProps: ServiceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceRecord';
-    description: 'A logged record of maintenance or repair work performed on a vehicle, including diagnostics, parts used, and labor hours.';
-    displayName: 'Service Record';
+    objectSet: Isic4520Receipt.ObjectSet;
+    props: Isic4520Receipt.Props;
+    linksType: Isic4520Receipt.Links;
+    strictProps: Isic4520Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4520Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4520.';
+    displayName: 'ISIC-4520 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bay: $ObjectMetadata.Link<RepairBay, true>;
-      partsOrder: $ObjectMetadata.Link<PartsOrder, true>;
-      safetyConcern: $ObjectMetadata.Link<SafetyConcern, true>;
-      technician: $ObjectMetadata.Link<Technician, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4520SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSafetyConcern'
+       *   display name: 'OntologyVerificationState'
        */
-      hasSafetyConcern: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LaborHours'
+       *   display name: 'ReceiptId'
        */
-      laborHours: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartsCost'
+       *   display name: 'RepositoryAnchorId'
        */
-      partsCost: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCategory'
+       *   display name: 'RootCid'
        */
-      serviceCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,25 +253,25 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehicleIdentifier'
+       *   display name: 'VerifiedAt'
        */
-      vehicleIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceRecord';
+    rid: 'ri.Isic4520Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceRecord = {
+export const Isic4520Receipt = {
   type: 'object',
-  apiName: 'ServiceRecord',
+  apiName: 'Isic4520Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceRecord',
+    rid: 'ri.Isic4520Receipt',
   },
-} satisfies ServiceRecord & { internalDoNotUseMetadata: { rid: string } } as ServiceRecord;
+} satisfies Isic4520Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4520Receipt;
