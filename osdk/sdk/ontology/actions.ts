@@ -1,5 +1,3 @@
-export { assignTechnicianToBay } from './actions/assignTechnicianToBay.js';
-export { escalateSafetyConcern } from './actions/escalateSafetyConcern.js';
-export { logServiceRecord } from './actions/logServiceRecord.js';
-export { placePartsOrder } from './actions/placePartsOrder.js';
-export { validateShopLicense } from './actions/validateShopLicense.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

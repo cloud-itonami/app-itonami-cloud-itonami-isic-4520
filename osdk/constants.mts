@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4520" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-452-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.autorepairshopoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4520" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4520" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISIC 4520 Auto-Repair Shop Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for coordinating day-to-day operations of a motor-vehicle maintenance and repair shop, covering service records, bay scheduling, safety concerns, and parts-order management." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/auto-repair-shop-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4520 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4520: cloud-itonami-isic-4520" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4520ToRepositoryAnchor",
+    "fromObject": "Isic4520SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4520ToCanonicalParent",
+    "fromObject": "Isic4520SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4520-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ServiceRecord": "entityId",
-  "RepairBay": "entityId",
-  "Technician": "entityId",
-  "SafetyConcern": "entityId",
-  "PartsOrder": "entityId",
-  "ShopLicense": "entityId"
+  "Isic4520SchemeEntry": "schemeEntryId",
+  "Isic4520ConceptNode": "conceptNodeId",
+  "Isic4520CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4520Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-service-record": {
-    "objectType": "ServiceRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4520SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-technician-to-bay": {
-    "objectType": "RepairBay",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4520ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "entityId"
-  },
-  "place-parts-order": {
-    "objectType": "PartsOrder",
-    "primaryKey": "entityId"
-  },
-  "validate-shop-license": {
-    "objectType": "ShopLicense",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4520CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
